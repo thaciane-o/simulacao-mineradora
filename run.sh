@@ -2,15 +2,15 @@
 set -euo pipefail
 
 # ==============================================================================
-# CONFIGURAÇÕES GERAIS DO EXPERIMENTO - HIPÓTESE 2
+# CONFIGURAÇÕES GERAIS DO EXPERIMENTO
 # ==============================================================================
 SCRIPT_SIMULACAO="simulacao-mineracao.py"
 SCRIPT_ANALISE="analysis.py"
-OUTPUT_FILE="resultados_hipotese2.csv"
-OUTPUT_DIR="analise_resultados_h2"
+OUTPUT_FILE="resultados.csv"
 REPLICACOES=100
 
 # Parâmetros fixos
+NUM_CAMINHOES=10
 INTERVALO_PATIO=1.0
 TEMPO_LIMITE=2880
 INTERVALO_PREVENTIVA=240
@@ -31,20 +31,12 @@ if [[ -f "$OUTPUT_FILE" ]]; then
     rm -f "$OUTPUT_FILE"
 fi
 
-#Hipotese 1
-#CENARIOS=(
-#    "cenario1|345|leve|0.05"
-#    "cenario2|345|severo|0.15"
-#    "cenario3|690|leve|0.05"
-#    "cenario4|690|severo|0.15"
-#)
-
-#Hipotese 2
+# Definição dos 4 cenários: "ID|COMBUSTIVEL|CONSUMO|PROB_CORRETIVA"
 CENARIOS=(
-    "h2_cenario1|6|690|medio|0.05"
-    "h2_cenario2|10|690|medio|0.05"
-    "h2_cenario3|14|690|medio|0.05"
-    "h2_cenario4|18|690|medio|0.05"
+    "cenario1|345|leve|0.05"
+    "cenario2|345|severo|0.15"
+    "cenario3|690|leve|0.05"
+    "cenario4|690|severo|0.15"
 )
 
 echo "=================================================================="
@@ -52,10 +44,10 @@ echo "INICIANDO EXPERIMENTO (${#CENARIOS[@]} cenários x ${REPLICACOES} replica�
 echo "=================================================================="
 
 for item in "${CENARIOS[@]}"; do
-    IFS="|" read -r ID NUM_CAMINHOES COMBUSTIVEL CONSUMO PROB_CORRETIVA <<< "$item"
+    IFS="|" read -r ID COMBUSTIVEL CONSUMO PROB_CORRETIVA <<< "$item"
 
     echo ""
-    echo "Executando $ID (Caminhões=${NUM_CAMINHOES} | Tanque=${COMBUSTIVEL}L | Consumo=${CONSUMO} | Corretiva=${PROB_CORRETIVA})..."
+    echo "Executando $ID (Tanque=${COMBUSTIVEL}L | Consumo=${CONSUMO} | Corretiva=${PROB_CORRETIVA})..."
 
     for ((rep = 1; rep <= REPLICACOES; rep++)); do
         # Gera uma semente aleatória de 30 bits distinta a cada replicação
@@ -90,5 +82,5 @@ echo "=================================================================="
 if [[ -f "$SCRIPT_ANALISE" ]]; then
     echo ""
     echo "Gerando relatórios e gráficos com '$SCRIPT_ANALISE'..."
-    "$PYTHON_BIN" "$SCRIPT_ANALISE" --input "$OUTPUT_FILE" --output_dir "$OUTPUT_DIR"
+    "$PYTHON_BIN" "$SCRIPT_ANALISE" --input "$OUTPUT_FILE" --output_dir "analise_resultados"
 fi

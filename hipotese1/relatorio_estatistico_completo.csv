@@ -1,61 +1,61 @@
 ﻿Metrica,ID,N_Replicacoes,Media,Desvio_Padrao,Media_DP_Formatado,Mediana,IQR,Minimo,Maximo,Kruskal_p_valor
-Tempo total até retorno de todos ao pátio,cenario1,100,3001.2961,37.5618,3001.30 ± 37.56,2994.4882,35.6586,2949.6018,3262.4649,0.0
-Tempo total até retorno de todos ao pátio,cenario2,100,3054.6116,48.4149,3054.61 ± 48.41,3051.1785,40.6805,2989.7107,3330.9011,0.0
-Tempo total até retorno de todos ao pátio,cenario3,100,3003.4471,37.9271,3003.45 ± 37.93,2998.067,33.8214,2954.1923,3282.7921,0.0
-Tempo total até retorno de todos ao pátio,cenario4,100,3053.5231,39.2951,3053.52 ± 39.30,3051.7197,36.9756,2974.8387,3336.2181,0.0
-Ciclos completos realizados,cenario1,100,468.88,24.1118,468.88 ± 24.11,467.0,30.25,410.0,525.0,0.0
-Ciclos completos realizados,cenario2,100,324.85,22.2045,324.85 ± 22.20,325.0,28.25,268.0,392.0,0.0
-Ciclos completos realizados,cenario3,100,469.79,19.1065,469.79 ± 19.11,471.0,29.0,425.0,514.0,0.0
-Ciclos completos realizados,cenario4,100,322.1,20.1587,322.10 ± 20.16,321.0,27.0,277.0,375.0,0.0
-Espera média por recurso (carregamento),cenario1,100,20.7862,3.2369,20.79 ± 3.24,20.7938,4.0434,14.221,29.7155,0.0
-Espera média por recurso (carregamento),cenario2,100,50.4405,6.7567,50.44 ± 6.76,49.6243,9.4166,32.9106,70.4112,0.0
-Espera média por recurso (carregamento),cenario3,100,20.5875,2.7821,20.59 ± 2.78,20.2898,3.6785,15.0169,27.3797,0.0
-Espera média por recurso (carregamento),cenario4,100,51.2719,6.0117,51.27 ± 6.01,50.7245,8.1256,37.0362,69.2357,0.0
-Tempo médio fila/manobra carregamento,cenario1,100,1.7052,0.0889,1.71 ± 0.09,1.6919,0.1016,1.5284,1.9752,0.847281
-Tempo médio fila/manobra carregamento,cenario2,100,1.6885,0.101,1.69 ± 0.10,1.6807,0.1323,1.4491,1.9084,0.847281
-Tempo médio fila/manobra carregamento,cenario3,100,1.6942,0.0705,1.69 ± 0.07,1.6859,0.0881,1.5529,1.8897,0.847281
-Tempo médio fila/manobra carregamento,cenario4,100,1.6967,0.0952,1.70 ± 0.10,1.6856,0.1353,1.4599,1.8996,0.847281
-Espera média por recurso (basculamento),cenario1,100,5.6737,0.9182,5.67 ± 0.92,5.5347,1.0317,3.8449,7.9087,0.0
-Espera média por recurso (basculamento),cenario2,100,4.3166,0.8227,4.32 ± 0.82,4.218,1.0487,2.5976,7.4328,0.0
-Espera média por recurso (basculamento),cenario3,100,5.7493,0.841,5.75 ± 0.84,5.8431,0.9464,4.0657,7.7362,0.0
-Espera média por recurso (basculamento),cenario4,100,4.2842,0.8475,4.28 ± 0.85,4.1665,1.1175,2.23,6.9124,0.0
-Tempo médio fila/manobra basculamento,cenario1,100,3.7103,0.1881,3.71 ± 0.19,3.7192,0.2736,3.3109,4.1973,0.809663
-Tempo médio fila/manobra basculamento,cenario2,100,3.724,0.2113,3.72 ± 0.21,3.7064,0.2722,3.2383,4.4025,0.809663
-Tempo médio fila/manobra basculamento,cenario3,100,3.7099,0.1661,3.71 ± 0.17,3.7116,0.2355,3.2723,4.0691,0.809663
-Tempo médio fila/manobra basculamento,cenario4,100,3.6933,0.2011,3.69 ± 0.20,3.6825,0.2812,3.2659,4.1747,0.809663
-Tempo operando da máquina,cenario1,100,769.9881,39.9055,769.99 ± 39.91,768.9087,45.1508,671.2657,858.3478,0.0
-Tempo operando da máquina,cenario2,100,533.4566,38.1696,533.46 ± 38.17,535.7353,50.2112,451.6275,649.0452,0.0
-Tempo operando da máquina,cenario3,100,772.154,34.171,772.15 ± 34.17,769.8861,48.4408,695.5351,854.1279,0.0
-Tempo operando da máquina,cenario4,100,527.1223,32.8369,527.12 ± 32.84,527.8049,47.9146,455.226,610.5308,0.0
-Tempo ocioso total da máquina,cenario1,100,2231.308,60.1242,2231.31 ± 60.12,2226.6861,70.2825,2110.1437,2451.7397,0.0
-Tempo ocioso total da máquina,cenario2,100,2521.155,69.1109,2521.16 ± 69.11,2513.8022,79.3792,2368.0006,2852.4377,0.0
-Tempo ocioso total da máquina,cenario3,100,2231.2931,53.6044,2231.29 ± 53.60,2233.5318,62.5322,2125.8285,2486.8468,0.0
-Tempo ocioso total da máquina,cenario4,100,2526.4008,55.6149,2526.40 ± 55.61,2523.5598,62.1033,2409.2428,2794.0028,0.0
-Em manutenção preventiva (tempo),cenario1,100,300.5924,3.6164,300.59 ± 3.62,300.0,0.0,300.0,330.0,0.828068
-Em manutenção preventiva (tempo),cenario2,100,300.8911,4.6459,300.89 ± 4.65,300.0,0.0,300.0,330.0,0.828068
-Em manutenção preventiva (tempo),cenario3,100,300.3605,3.0543,300.36 ± 3.05,300.0,0.0,300.0,330.0,0.828068
-Em manutenção preventiva (tempo),cenario4,100,300.6295,3.8707,300.63 ± 3.87,300.0,0.0,300.0,330.0,0.828068
-Em manutenção corretiva (tempo),cenario1,100,691.5,117.6571,691.50 ± 117.66,690.0,180.0,450.0,960.0,0.0
-Em manutenção corretiva (tempo),cenario2,100,1451.7,118.0828,1451.70 ± 118.08,1440.0,157.5,1110.0,1830.0,0.0
-Em manutenção corretiva (tempo),cenario3,100,686.1,103.3665,686.10 ± 103.37,690.0,157.5,450.0,930.0,0.0
-Em manutenção corretiva (tempo),cenario4,100,1474.2,98.813,1474.20 ± 98.81,1470.0,150.0,1200.0,1710.0,0.0
-Combustível restante no tanque,cenario1,100,184.5216,8.2823,184.52 ± 8.28,184.7921,8.975,166.0873,205.3721,0.0
-Combustível restante no tanque,cenario2,100,149.4106,13.9461,149.41 ± 13.95,148.7658,18.6544,107.6499,179.5435,0.0
-Combustível restante no tanque,cenario3,100,529.1525,7.1197,529.15 ± 7.12,529.8908,9.9715,512.1012,545.2468,0.0
-Combustível restante no tanque,cenario4,100,496.7882,11.9765,496.79 ± 11.98,496.5485,17.0689,466.4218,523.4732,0.0
-Taxa de ociosidade total (%),cenario1,100,74.3375,1.4292,74.34 ± 1.43,74.4091,1.7217,71.2277,78.0981,0.0
-Taxa de ociosidade total (%),cenario2,100,82.5268,1.3474,82.53 ± 1.35,82.4549,1.9214,78.4874,85.6356,0.0
-Taxa de ociosidade total (%),cenario3,100,74.2857,1.2145,74.29 ± 1.21,74.3462,1.6882,71.3648,77.1424,0.0
-Taxa de ociosidade total (%),cenario4,100,82.732,1.1372,82.73 ± 1.14,82.7901,1.6621,79.7822,85.3165,0.0
-Taxa de utilização operando (%),cenario1,100,25.6625,1.4292,25.66 ± 1.43,25.5909,1.7217,21.9019,28.7723,0.0
-Taxa de utilização operando (%),cenario2,100,17.4732,1.3474,17.47 ± 1.35,17.5451,1.9214,14.3644,21.5126,0.0
-Taxa de utilização operando (%),cenario3,100,25.7143,1.2145,25.71 ± 1.21,25.6538,1.6882,22.8576,28.6352,0.0
-Taxa de utilização operando (%),cenario4,100,17.268,1.1372,17.27 ± 1.14,17.2099,1.6621,14.6835,20.2178,0.0
-Produtividade (ciclos/hora),cenario1,100,9.3764,0.5224,9.38 ± 0.52,9.3466,0.6523,8.1047,10.5808,0.0
-Produtividade (ciclos/hora),cenario2,100,6.3843,0.4746,6.38 ± 0.47,6.3921,0.6472,5.324,7.7957,0.0
-Produtividade (ciclos/hora),cenario3,100,9.3871,0.4134,9.39 ± 0.41,9.356,0.6058,8.381,10.3375,0.0
-Produtividade (ciclos/hora),cenario4,100,6.3308,0.4164,6.33 ± 0.42,6.3115,0.5732,5.3802,7.4509,0.0
-Ociosidade por espera de caminhões (min),cenario1,100,1239.2155,85.0712,1239.22 ± 85.07,1241.6939,109.6482,1003.5128,1424.5875,0.0
-Ociosidade por espera de caminhões (min),cenario2,100,768.5639,79.2418,768.56 ± 79.24,773.7055,101.6894,558.6737,958.0006,0.0
-Ociosidade por espera de caminhões (min),cenario3,100,1244.8326,80.257,1244.83 ± 80.26,1240.0934,111.4049,1069.1122,1526.8468,0.0
-Ociosidade por espera de caminhões (min),cenario4,100,751.5713,73.6916,751.57 ± 73.69,741.9193,108.479,602.3335,917.7405,0.0
+Tempo total até retorno de todos ao pátio,cenario1,100,3004.8752,30.5002,3004.88 ± 30.50,3001.1211,48.3802,2952.5224,3076.909,0.0
+Tempo total até retorno de todos ao pátio,cenario2,100,3058.364,42.4375,3058.36 ± 42.44,3053.7084,36.3926,2985.4328,3260.4845,0.0
+Tempo total até retorno de todos ao pátio,cenario3,100,2999.6916,25.1476,2999.69 ± 25.15,2998.7021,35.1944,2947.7112,3068.6751,0.0
+Tempo total até retorno de todos ao pátio,cenario4,100,3051.6975,36.6198,3051.70 ± 36.62,3048.8821,43.6964,2984.763,3151.5147,0.0
+Ciclos completos realizados,cenario1,100,466.11,24.9836,466.11 ± 24.98,464.5,37.25,401.0,524.0,0.0
+Ciclos completos realizados,cenario2,100,323.91,20.8429,323.91 ± 20.84,323.5,26.75,274.0,378.0,0.0
+Ciclos completos realizados,cenario3,100,466.69,17.7045,466.69 ± 17.70,465.5,23.5,421.0,525.0,0.0
+Ciclos completos realizados,cenario4,100,329.56,21.0408,329.56 ± 21.04,331.0,29.25,284.0,384.0,0.0
+Espera média por recurso (carregamento),cenario1,100,21.1987,3.3524,21.20 ± 3.35,20.9948,4.4726,13.7432,33.423,0.0
+Espera média por recurso (carregamento),cenario2,100,50.5409,6.1402,50.54 ± 6.14,50.4273,8.1993,37.0207,66.1949,0.0
+Espera média por recurso (carregamento),cenario3,100,20.9064,2.4814,20.91 ± 2.48,20.8445,3.0929,14.4462,27.3266,0.0
+Espera média por recurso (carregamento),cenario4,100,48.9734,5.9561,48.97 ± 5.96,48.3121,8.1376,34.609,63.1751,0.0
+Tempo médio fila/manobra carregamento,cenario1,100,1.7122,0.0814,1.71 ± 0.08,1.7188,0.1086,1.5247,1.9549,0.070267
+Tempo médio fila/manobra carregamento,cenario2,100,1.7061,0.0914,1.71 ± 0.09,1.7081,0.119,1.4918,1.9317,0.070267
+Tempo médio fila/manobra carregamento,cenario3,100,1.6861,0.0717,1.69 ± 0.07,1.6824,0.1006,1.5171,1.8515,0.070267
+Tempo médio fila/manobra carregamento,cenario4,100,1.6821,0.098,1.68 ± 0.10,1.6868,0.1246,1.4179,1.9223,0.070267
+Espera média por recurso (basculamento),cenario1,100,5.6576,0.8153,5.66 ± 0.82,5.6715,1.0189,3.4415,7.9534,0.0
+Espera média por recurso (basculamento),cenario2,100,4.3586,0.7589,4.36 ± 0.76,4.3056,1.0379,2.3783,6.1752,0.0
+Espera média por recurso (basculamento),cenario3,100,5.7296,0.724,5.73 ± 0.72,5.7896,0.979,4.2848,7.5883,0.0
+Espera média por recurso (basculamento),cenario4,100,4.3959,0.8474,4.40 ± 0.85,4.4156,1.219,2.6493,6.1846,0.0
+Tempo médio fila/manobra basculamento,cenario1,100,3.7057,0.1798,3.71 ± 0.18,3.7119,0.2784,3.3454,4.1218,0.652778
+Tempo médio fila/manobra basculamento,cenario2,100,3.7338,0.2068,3.73 ± 0.21,3.7462,0.2639,3.2348,4.1741,0.652778
+Tempo médio fila/manobra basculamento,cenario3,100,3.7109,0.1588,3.71 ± 0.16,3.6918,0.2139,3.3804,4.0985,0.652778
+Tempo médio fila/manobra basculamento,cenario4,100,3.7129,0.1798,3.71 ± 0.18,3.7127,0.2294,3.2242,4.1265,0.652778
+Tempo operando da máquina,cenario1,100,766.3628,42.5183,766.36 ± 42.52,761.0666,64.5495,671.8604,863.8874,0.0
+Tempo operando da máquina,cenario2,100,532.0194,34.9015,532.02 ± 34.90,530.4072,44.7684,453.3195,621.4136,0.0
+Tempo operando da máquina,cenario3,100,766.2428,33.0378,766.24 ± 33.04,763.7255,42.8095,677.8718,866.3674,0.0
+Tempo operando da máquina,cenario4,100,539.0088,36.1761,539.01 ± 36.18,539.312,44.1334,448.9799,633.8575,0.0
+Tempo ocioso total da máquina,cenario1,100,2238.5125,59.9769,2238.51 ± 59.98,2240.9805,87.9019,2100.104,2371.6004,0.0
+Tempo ocioso total da máquina,cenario2,100,2526.3446,50.2136,2526.34 ± 50.21,2520.2797,56.3785,2370.9253,2683.1955,0.0
+Tempo ocioso total da máquina,cenario3,100,2233.4488,43.1093,2233.45 ± 43.11,2231.4048,53.4362,2121.7013,2337.3452,0.0
+Tempo ocioso total da máquina,cenario4,100,2512.6887,53.1197,2512.69 ± 53.12,2510.8924,77.9108,2386.7706,2644.5393,0.0
+Em manutenção preventiva (tempo),cenario1,100,300.2358,2.3578,300.24 ± 2.36,300.0,0.0,300.0,323.5779,0.164262
+Em manutenção preventiva (tempo),cenario2,100,300.909,4.7092,300.91 ± 4.71,300.0,0.0,300.0,330.0,0.164262
+Em manutenção preventiva (tempo),cenario3,100,300.0,0.0,300.00 ± 0.00,300.0,0.0,300.0,300.0,0.164262
+Em manutenção preventiva (tempo),cenario4,100,300.1382,1.0732,300.14 ± 1.07,300.0,0.0,300.0,310.3263,0.164262
+Em manutenção corretiva (tempo),cenario1,100,704.4,126.4537,704.40 ± 126.45,705.0,150.0,360.0,1080.0,0.0
+Em manutenção corretiva (tempo),cenario2,100,1453.8,99.4914,1453.80 ± 99.49,1470.0,150.0,1170.0,1650.0,0.0
+Em manutenção corretiva (tempo),cenario3,100,711.3,100.5706,711.30 ± 100.57,720.0,127.5,450.0,960.0,0.0
+Em manutenção corretiva (tempo),cenario4,100,1438.2,106.2433,1438.20 ± 106.24,1440.0,150.0,1110.0,1680.0,0.0
+Combustível restante no tanque,cenario1,100,185.2532,8.7725,185.25 ± 8.77,186.2976,13.1164,165.0798,204.8123,0.0
+Combustível restante no tanque,cenario2,100,150.0243,12.8783,150.02 ± 12.88,150.346,16.4615,115.8244,179.8828,0.0
+Combustível restante no tanque,cenario3,100,530.4008,6.901,530.40 ± 6.90,531.0196,9.2227,510.0881,550.2315,0.0
+Combustível restante no tanque,cenario4,100,492.3394,13.2596,492.34 ± 13.26,492.4531,16.3847,457.8993,524.8219,0.0
+Taxa de ociosidade total (%),cenario1,100,74.4887,1.522,74.49 ± 1.52,74.4984,2.548,70.904,77.9245,0.0
+Taxa de ociosidade total (%),cenario2,100,82.6037,1.1267,82.60 ± 1.13,82.6183,1.4011,79.2332,85.2203,0.0
+Taxa de ociosidade total (%),cenario3,100,74.4534,1.1388,74.45 ± 1.14,74.5258,1.3671,71.0058,77.5063,0.0
+Taxa de ociosidade total (%),cenario4,100,82.334,1.218,82.33 ± 1.22,82.2657,1.6357,79.0157,85.4864,0.0
+Taxa de utilização operando (%),cenario1,100,25.5113,1.522,25.51 ± 1.52,25.5016,2.548,22.0755,29.096,0.0
+Taxa de utilização operando (%),cenario2,100,17.3963,1.1267,17.40 ± 1.13,17.3817,1.4011,14.7797,20.7668,0.0
+Taxa de utilização operando (%),cenario3,100,25.5466,1.1388,25.55 ± 1.14,25.4742,1.3671,22.4937,28.9942,0.0
+Taxa de utilização operando (%),cenario4,100,17.666,1.218,17.67 ± 1.22,17.7343,1.6357,14.5136,20.9843,0.0
+Produtividade (ciclos/hora),cenario1,100,9.3098,0.5394,9.31 ± 0.54,9.3295,0.8236,7.9055,10.5891,0.0
+Produtividade (ciclos/hora),cenario2,100,6.3547,0.4013,6.35 ± 0.40,6.348,0.5062,5.3347,7.5794,0.0
+Produtividade (ciclos/hora),cenario3,100,9.3357,0.3712,9.34 ± 0.37,9.3006,0.46,8.382,10.5419,0.0
+Produtividade (ciclos/hora),cenario4,100,6.481,0.4297,6.48 ± 0.43,6.5428,0.5959,5.5083,7.6276,0.0
+Ociosidade por espera de caminhões (min),cenario1,100,1233.8767,89.4039,1233.88 ± 89.40,1234.3732,117.3993,991.6004,1445.9778,0.0
+Ociosidade por espera de caminhões (min),cenario2,100,771.6355,82.6068,771.64 ± 82.61,769.4665,115.6185,575.6548,1063.1955,0.0
+Ociosidade por espera de caminhões (min),cenario3,100,1222.1488,78.0448,1222.15 ± 78.04,1223.9489,113.5754,1045.0591,1433.7591,0.0
+Ociosidade por espera de caminhões (min),cenario4,100,774.3505,80.8041,774.35 ± 80.80,770.647,104.2887,582.9107,1046.1569,0.0

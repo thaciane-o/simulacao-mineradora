@@ -1,16 +1,16 @@
 ﻿Metrica,cenario1,cenario2,cenario3,cenario4
-Tempo total até retorno de todos ao pátio,3001.30 ± 37.56,3054.61 ± 48.41,3003.45 ± 37.93,3053.52 ± 39.30
-Ciclos completos realizados,468.88 ± 24.11,324.85 ± 22.20,469.79 ± 19.11,322.10 ± 20.16
-Espera média por recurso (carregamento),20.79 ± 3.24,50.44 ± 6.76,20.59 ± 2.78,51.27 ± 6.01
-Tempo médio fila/manobra carregamento,1.71 ± 0.09,1.69 ± 0.10,1.69 ± 0.07,1.70 ± 0.10
-Espera média por recurso (basculamento),5.67 ± 0.92,4.32 ± 0.82,5.75 ± 0.84,4.28 ± 0.85
-Tempo médio fila/manobra basculamento,3.71 ± 0.19,3.72 ± 0.21,3.71 ± 0.17,3.69 ± 0.20
-Tempo operando da máquina,769.99 ± 39.91,533.46 ± 38.17,772.15 ± 34.17,527.12 ± 32.84
-Tempo ocioso total da máquina,2231.31 ± 60.12,2521.16 ± 69.11,2231.29 ± 53.60,2526.40 ± 55.61
-Em manutenção preventiva (tempo),300.59 ± 3.62,300.89 ± 4.65,300.36 ± 3.05,300.63 ± 3.87
-Em manutenção corretiva (tempo),691.50 ± 117.66,1451.70 ± 118.08,686.10 ± 103.37,1474.20 ± 98.81
-Combustível restante no tanque,184.52 ± 8.28,149.41 ± 13.95,529.15 ± 7.12,496.79 ± 11.98
-Taxa de ociosidade total (%),74.34 ± 1.43,82.53 ± 1.35,74.29 ± 1.21,82.73 ± 1.14
-Taxa de utilização operando (%),25.66 ± 1.43,17.47 ± 1.35,25.71 ± 1.21,17.27 ± 1.14
-Produtividade (ciclos/hora),9.38 ± 0.52,6.38 ± 0.47,9.39 ± 0.41,6.33 ± 0.42
-Ociosidade por espera de caminhões (min),1239.22 ± 85.07,768.56 ± 79.24,1244.83 ± 80.26,751.57 ± 73.69
+Tempo total até retorno de todos ao pátio,3004.88 ± 30.50,3058.36 ± 42.44,2999.69 ± 25.15,3051.70 ± 36.62
+Ciclos completos realizados,466.11 ± 24.98,323.91 ± 20.84,466.69 ± 17.70,329.56 ± 21.04
+Espera média por recurso (carregamento),21.20 ± 3.35,50.54 ± 6.14,20.91 ± 2.48,48.97 ± 5.96
+Tempo médio fila/manobra carregamento,1.71 ± 0.08,1.71 ± 0.09,1.69 ± 0.07,1.68 ± 0.10
+Espera média por recurso (basculamento),5.66 ± 0.82,4.36 ± 0.76,5.73 ± 0.72,4.40 ± 0.85
+Tempo médio fila/manobra basculamento,3.71 ± 0.18,3.73 ± 0.21,3.71 ± 0.16,3.71 ± 0.18
+Tempo operando da máquina,766.36 ± 42.52,532.02 ± 34.90,766.24 ± 33.04,539.01 ± 36.18
+Tempo ocioso total da máquina,2238.51 ± 59.98,2526.34 ± 50.21,2233.45 ± 43.11,2512.69 ± 53.12
+Em manutenção preventiva (tempo),300.24 ± 2.36,300.91 ± 4.71,300.00 ± 0.00,300.14 ± 1.07
+Em manutenção corretiva (tempo),704.40 ± 126.45,1453.80 ± 99.49,711.30 ± 100.57,1438.20 ± 106.24
+Combustível restante no tanque,185.25 ± 8.77,150.02 ± 12.88,530.40 ± 6.90,492.34 ± 13.26
+Taxa de ociosidade total (%),74.49 ± 1.52,82.60 ± 1.13,74.45 ± 1.14,82.33 ± 1.22
+Taxa de utilização operando (%),25.51 ± 1.52,17.40 ± 1.13,25.55 ± 1.14,17.67 ± 1.22
+Produtividade (ciclos/hora),9.31 ± 0.54,6.35 ± 0.40,9.34 ± 0.37,6.48 ± 0.43
+Ociosidade por espera de caminhões (min),1233.88 ± 89.40,771.64 ± 82.61,1222.15 ± 78.04,774.35 ± 80.80
