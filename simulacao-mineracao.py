@@ -1,19 +1,22 @@
 import argparse
+import csv
+import os
 import random
 from dataclasses import dataclass
 import simpy
 
-#Exemplo 
-#python3 simulacao-mineracao.py \
-#  --seed 123 \
-#  --num_caminhoes 6 \
-#  --intervalo_geracao_patio 2.0 \
-#  --tempo_limite_operacao 480 \
-#  --combustivel_inicial 345 \
-#  --nivel_consumo severo \
-#  --intervalo_manutencao_preventiva 120 \
-#  --duracao_manutencao_preventiva 15 \
-#  --exibir_logs true
+#python simulacao-mineracao.py \
+#  --seed 112323 \                        # Semente aleatória para reprodutibilidade dos resultados
+#  --num_caminhoes 12 \                   # Quantidade total de caminhões na operação
+#  --intervalo_geracao_patio 2.0 \        # Intervalo (em unidades de tempo) para chegada/geração no pátio
+#  --tempo_limite_operacao 1440 \         # Duração total da simulação (ex.: 1440 min = 24h)
+#  --combustivel_inicial 345 \            # Combustivel da maquina
+#  --nivel_consumo severo \               # Perfil/intensidade de consumo de combustível (leve,medio,severo)
+#  --intervalo_manutencao_preventiva 120 \# Intervalo entre manutenções preventivas programadas
+#  --duracao_manutencao_preventiva 15 \   # Duração de cada manutenção preventiva
+#  --exibir_logs true \                   # Habilita a exibição detalhada de logs durante a execução
+#  --prob_manutencao_corretiva 0.01       # Probabilidade (1%) de ocorrência de manutenção corretiva
+#  --output resultados.csv                # Planilha com resultados
 
 
 # ==============================================================================
@@ -36,13 +39,13 @@ FAIXAS_CONSUMO_LH = {
 }
 
 TANQUE_PADRAO_LITROS = 345.0
-PROB_MANUTENCAO_CORRETIVA = 0.15
 DURACAO_MANUTENCAO_CORRETIVA = 30.0
 
 
 @dataclass
 class ConfigSimulacao:
-    seed: int = 123456
+    id: str ="C1"
+    seed: int = 42
     num_caminhoes: int = 5
     intervalo_geracao_patio: float = 2.0
     tempo_limite_operacao: float = 480.0
@@ -50,7 +53,9 @@ class ConfigSimulacao:
     nivel_consumo: str = "medio"
     intervalo_manutencao_preventiva: float = 120.0
     duracao_manutencao_preventiva: float = 15.0
+    prob_manutencao_corretiva: float = 0.15
     exibir_logs: bool = True
+    output: str | None = None
 
 
 def sortear_tempo(etapa: str) -> float:
@@ -154,33 +159,37 @@ def processo_manutencao_preventiva(
     if config.intervalo_manutencao_preventiva <= 0:
         return
 
-    while maquina.disponivel:
-        try:
+    try:
+        while maquina.disponivel:
             yield env.timeout(config.intervalo_manutencao_preventiva)
-        except simpy.Interrupt:
-            # Encerra o agendador quando todos os caminhões retornarem ao pátio
-            break
 
-        if not maquina.disponivel:
-            break
-
-        with maquina.recurso.request(priority=5) as req:
-            yield req
             if not maquina.disponivel:
                 break
-            maquina.qtd_manutencoes_preventivas += 1
-            registrar_log(
-                env,
-                f"MANUTENÇÃO PREVENTIVA iniciada ({config.duracao_manutencao_preventiva:.2f} min) - máquina ociosa fora de operação.",
-                config.exibir_logs,
-            )
-            yield env.timeout(config.duracao_manutencao_preventiva)
-            maquina.tempo_manutencao_preventiva += config.duracao_manutencao_preventiva
-            registrar_log(
-                env,
-                "MANUTENÇÃO PREVENTIVA concluída - máquina liberada.",
-                config.exibir_logs,
-            )
+
+            with maquina.recurso.request(priority=5) as req:
+                yield req
+                if not maquina.disponivel:
+                    break
+                maquina.qtd_manutencoes_preventivas += 1
+                inicio_prev = env.now
+                registrar_log(
+                    env,
+                    f"MANUTENÇÃO PREVENTIVA iniciada ({config.duracao_manutencao_preventiva:.2f} min) - máquina ociosa fora de operação.",
+                    config.exibir_logs,
+                )
+                try:
+                    yield env.timeout(config.duracao_manutencao_preventiva)
+                    maquina.tempo_manutencao_preventiva += config.duracao_manutencao_preventiva
+                    registrar_log(
+                        env,
+                        "MANUTENÇÃO PREVENTIVA concluída - máquina liberada.",
+                        config.exibir_logs,
+                    )
+                except simpy.Interrupt:
+                    maquina.tempo_manutencao_preventiva += env.now - inicio_prev
+                    raise
+    except simpy.Interrupt:
+        pass
 
 
 def processo_caminhao(
@@ -256,7 +265,7 @@ def processo_caminhao(
                         "ALERTA: Combustível da máquina esgotado após o carregamento.",
                         config.exibir_logs,
                     )
-                elif random.random() < PROB_MANUTENCAO_CORRETIVA:
+                elif random.random() < config.prob_manutencao_corretiva:
                     # Agenda imediatamente com prioridade 1 para bloquear o próximo caminhão
                     env.process(maquina.executar_manutencao_corretiva(config.exibir_logs))
 
@@ -326,8 +335,25 @@ def patio_vazio_gerador(
 
 
 # ==============================================================================
-# PARSING DE LINHA DE COMANDO E EXECUÇÃO
+# EXPORTAÇÃO CSV E PARSING DE LINHA DE COMANDO
 # ==============================================================================
+def salvar_resultados_csv(nome_arquivo: str, linha_dados: dict) -> str:
+    caminho = nome_arquivo if nome_arquivo.lower().endswith(".csv") else f"{nome_arquivo}.csv"
+    diretorio = os.path.dirname(caminho)
+    if diretorio:
+        os.makedirs(diretorio, exist_ok=True)
+
+    arquivo_novo = not os.path.exists(caminho) or os.path.getsize(caminho) == 0
+
+    with open(caminho, mode="a", newline="", encoding="utf-8-sig") as arquivo_csv:
+        writer = csv.DictWriter(arquivo_csv, fieldnames=list(linha_dados.keys()))
+        if arquivo_novo:
+            writer.writeheader()
+        writer.writerow(linha_dados)
+
+    return caminho
+
+
 def parse_bool(valor: str) -> bool:
     if isinstance(valor, bool):
         return valor
@@ -348,11 +374,30 @@ def parse_nivel_consumo(valor: str) -> str:
     )
 
 
+def parse_probabilidade(valor: str) -> float:
+    try:
+        prob = float(valor)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"Probabilidade inválida: '{valor}'.") from exc
+    if not (0.0 <= prob <= 1.0):
+        raise argparse.ArgumentTypeError(
+            f"Probabilidade fora do intervalo [0.0, 1.0]: {prob}. Exemplo: use 0.05 para 5%."
+        )
+    return prob
+
+
 def ler_argumentos() -> ConfigSimulacao:
     parser = argparse.ArgumentParser(
         description="Simulação discreta de ciclo de carregamento e basculamento de caminhões."
     )
-    parser.add_argument("--seed", type=int, default=123, help="Semente aleatória (padrão: 123)")
+    parser.add_argument(
+        "--id", "--ID",
+        dest="id",
+        type=str,
+        default="C1",
+        help="Identificador do experimento/cenário para agrupamento no CSV (padrão: C1)",
+    )
+    parser.add_argument("--seed", type=int, default=42, help="Semente aleatória (padrão: 42)")
     parser.add_argument(
         "--num_caminhoes", "--num-caminhoes",
         dest="num_caminhoes",
@@ -403,6 +448,13 @@ def ler_argumentos() -> ConfigSimulacao:
         help="Duração (min) de cada manutenção preventiva da máquina (padrão: 15.0)",
     )
     parser.add_argument(
+        "--prob_manutencao_corretiva", "--prob-manutencao-corretiva",
+        dest="prob_manutencao_corretiva",
+        type=parse_probabilidade,
+        default=0.15,
+        help="Probabilidade [0.0 a 1.0] de falha corretiva após cada carregamento (padrão: 0.15)",
+    )
+    parser.add_argument(
         "--exibir_logs", "--exibir-logs",
         dest="exibir_logs",
         type=parse_bool,
@@ -410,6 +462,13 @@ def ler_argumentos() -> ConfigSimulacao:
         const=True,
         default=True,
         help="Exibe logs evento a evento: true/false (padrão: true)",
+    )
+    parser.add_argument(
+        "--output", "-o",
+        dest="output",
+        type=str,
+        default=None,
+        help="Nome do arquivo .csv para salvar/anexar as métricas da execução",
     )
 
     args = parser.parse_args()
@@ -453,6 +512,11 @@ def executar_simulacao(config: ConfigSimulacao):
     esp_basc = estatisticas["tempos_espera_recurso_basc"]
     fila_basc = estatisticas["tempos_fila_basculamento"]
 
+    media_esp_carga = sum(esp_carga) / len(esp_carga) if esp_carga else 0.0
+    media_fila_carga = sum(fila_carga) / len(fila_carga) if fila_carga else 0.0
+    media_esp_basc = sum(esp_basc) / len(esp_basc) if esp_basc else 0.0
+    media_fila_basc = sum(fila_basc) / len(fila_basc) if fila_basc else 0.0
+
     print("\n" + "=" * 68)
     print("PARÂMETROS UTILIZADOS")
     print("=" * 68)
@@ -462,6 +526,9 @@ def executar_simulacao(config: ConfigSimulacao):
     )
     print(
         f"tanque={config.combustivel_inicial} L | nivel_consumo={config.nivel_consumo} {FAIXAS_CONSUMO_LH[config.nivel_consumo]} L/h | "
+        f"prob_corretiva={config.prob_manutencao_corretiva:.2f} ({config.prob_manutencao_corretiva * 100:.0f}%)"
+    )
+    print(
         f"preventiva=a cada {config.intervalo_manutencao_preventiva} min ({config.duracao_manutencao_preventiva} min)"
     )
 
@@ -470,16 +537,37 @@ def executar_simulacao(config: ConfigSimulacao):
     print("=" * 68)
     print(f"Tempo total até retorno de todos ao pátio : {env.now:.2f} min")
     print(f"Ciclos completos realizados               : {estatisticas['ciclos_concluidos']}")
-    print(f"Espera média por recurso (carregamento)   : {sum(esp_carga)/len(esp_carga):.2f} min" if esp_carga else "Espera média por recurso (carregamento)   : 0.00 min")
-    print(f"Tempo médio fila/manobra carregamento     : {sum(fila_carga)/len(fila_carga):.2f} min" if fila_carga else "Tempo médio fila/manobra carregamento     : 0.00 min")
-    print(f"Espera média por recurso (basculamento)   : {sum(esp_basc)/len(esp_basc):.2f} min" if esp_basc else "Espera média por recurso (basculamento)   : 0.00 min")
-    print(f"Tempo médio fila/manobra basculamento     : {sum(fila_basc)/len(fila_basc):.2f} min" if fila_basc else "Tempo médio fila/manobra basculamento     : 0.00 min")
+    print(f"Espera média por recurso (carregamento)   : {media_esp_carga:.2f} min")
+    print(f"Tempo médio fila/manobra carregamento     : {media_fila_carga:.2f} min")
+    print(f"Espera média por recurso (basculamento)   : {media_esp_basc:.2f} min")
+    print(f"Tempo médio fila/manobra basculamento     : {media_fila_basc:.2f} min")
     print(f"Tempo operando da máquina                 : {maquina.tempo_operando:.2f} min")
     print(f"Tempo ocioso total da máquina             : {maquina.tempo_ocioso:.2f} min ({(maquina.tempo_ocioso / env.now) * 100:.1f}%)" if env.now > 0 else "Tempo ocioso total da máquina             : 0.00 min (0.0%)")
     print(f"  - Em manutenção preventiva ({maquina.qtd_manutencoes_preventivas:02d}x)       : {maquina.tempo_manutencao_preventiva:.2f} min")
     print(f"  - Em manutenção corretiva  ({maquina.qtd_manutencoes_corretivas:02d}x)       : {maquina.tempo_manutencao_corretiva:.2f} min")
     print(f"Combustível restante no tanque            : {maquina.combustivel:.2f} L")
     print("=" * 68)
+
+    if config.output:
+        linha_csv = {
+            "ID": config.id,
+            "Seed": config.seed,
+            "Num_caminhoes": config.num_caminhoes,
+            "Nivel_consumo": config.nivel_consumo,
+            "Tempo total até retorno de todos ao pátio": round(env.now, 4),
+            "Ciclos completos realizados": estatisticas["ciclos_concluidos"],
+            "Espera média por recurso (carregamento)": round(media_esp_carga, 4),
+            "Tempo médio fila/manobra carregamento": round(media_fila_carga, 4),
+            "Espera média por recurso (basculamento)": round(media_esp_basc, 4),
+            "Tempo médio fila/manobra basculamento": round(media_fila_basc, 4),
+            "Tempo operando da máquina": round(maquina.tempo_operando, 4),
+            "Tempo ocioso total da máquina": round(maquina.tempo_ocioso, 4),
+            "Em manutenção preventiva (tempo)": round(maquina.tempo_manutencao_preventiva, 4),
+            "Em manutenção corretiva (tempo)": round(maquina.tempo_manutencao_corretiva, 4),
+            "Combustível restante no tanque": round(maquina.combustivel, 4),
+        }
+        caminho_salvo = salvar_resultados_csv(config.output, linha_csv)
+        print(f"Resultados exportados para: {caminho_salvo}")
 
 
 if __name__ == "__main__":

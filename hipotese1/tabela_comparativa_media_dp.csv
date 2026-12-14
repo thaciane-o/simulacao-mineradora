@@ -1,0 +1,16 @@
+﻿Metrica,cenario1,cenario2,cenario3,cenario4
+Tempo total até retorno de todos ao pátio,3001.30 ± 37.56,3054.61 ± 48.41,3003.45 ± 37.93,3053.52 ± 39.30
+Ciclos completos realizados,468.88 ± 24.11,324.85 ± 22.20,469.79 ± 19.11,322.10 ± 20.16
+Espera média por recurso (carregamento),20.79 ± 3.24,50.44 ± 6.76,20.59 ± 2.78,51.27 ± 6.01
+Tempo médio fila/manobra carregamento,1.71 ± 0.09,1.69 ± 0.10,1.69 ± 0.07,1.70 ± 0.10
+Espera média por recurso (basculamento),5.67 ± 0.92,4.32 ± 0.82,5.75 ± 0.84,4.28 ± 0.85
+Tempo médio fila/manobra basculamento,3.71 ± 0.19,3.72 ± 0.21,3.71 ± 0.17,3.69 ± 0.20
+Tempo operando da máquina,769.99 ± 39.91,533.46 ± 38.17,772.15 ± 34.17,527.12 ± 32.84
+Tempo ocioso total da máquina,2231.31 ± 60.12,2521.16 ± 69.11,2231.29 ± 53.60,2526.40 ± 55.61
+Em manutenção preventiva (tempo),300.59 ± 3.62,300.89 ± 4.65,300.36 ± 3.05,300.63 ± 3.87
+Em manutenção corretiva (tempo),691.50 ± 117.66,1451.70 ± 118.08,686.10 ± 103.37,1474.20 ± 98.81
+Combustível restante no tanque,184.52 ± 8.28,149.41 ± 13.95,529.15 ± 7.12,496.79 ± 11.98
+Taxa de ociosidade total (%),74.34 ± 1.43,82.53 ± 1.35,74.29 ± 1.21,82.73 ± 1.14
+Taxa de utilização operando (%),25.66 ± 1.43,17.47 ± 1.35,25.71 ± 1.21,17.27 ± 1.14
+Produtividade (ciclos/hora),9.38 ± 0.52,6.38 ± 0.47,9.39 ± 0.41,6.33 ± 0.42
+Ociosidade por espera de caminhões (min),1239.22 ± 85.07,768.56 ± 79.24,1244.83 ± 80.26,751.57 ± 73.69
